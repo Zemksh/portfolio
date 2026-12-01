@@ -5,6 +5,8 @@ import { Card, Container } from "react-bootstrap";
 import { Navbar, Nav } from "react-bootstrap";
 import meImage from './assets/me.jpeg';
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import lazyNotesCard from "./assets/lazy-notes.png";
+import FertigCard from "./assets/fertig.png";
 
 const App = ()=>{
   return(
@@ -66,7 +68,7 @@ const App = ()=>{
         <br></br>
         <Card>
           <Card.Title>Fertig</Card.Title>
-          <Card.Img variant="top" src="src/assets/fertig.png"></Card.Img>
+          <Card.Img variant="top" src={FertigCard}></Card.Img>
           <Card.Body>A learning platform for MAHE students</Card.Body>
           <Card.Link className="github-link" href="https://fertig-flax.vercel.app/" aria-label="Open Fertig project">
             <FaGithub size={27} />
@@ -74,7 +76,7 @@ const App = ()=>{
         </Card>
         <Card>
           <Card.Title  >LazyNotes</Card.Title>
-          <Card.Img variant = "top" src = "src/assets/lazynotes.png"></Card.Img>
+          <Card.Img variant = "top" src={lazyNotesCard}></Card.Img>
           <Card.Body>Submission for HacktoberFest '26. Allows student to voice record their lectures and get personalized notes</Card.Body>
           <Card.Link className="github-link" href="https://github.com/Zemksh/lazynotes" aria-label="Open LazyNotes project on GitHub">
             <FaGithub size={27} />
