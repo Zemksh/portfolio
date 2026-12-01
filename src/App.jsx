@@ -5,7 +5,7 @@ import { Card, Container } from "react-bootstrap";
 import { Navbar, Nav } from "react-bootstrap";
 import meImage from './assets/me.jpeg';
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import lazyNotesCard from "./assets/lazy-notes.png";
+import lazyNotesCard from "./assets/lazynotes.png";
 import FertigCard from "./assets/fertig.png";
 
 const App = ()=>{
