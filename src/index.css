@@ -1,0 +1,46 @@
+/* Global layout defaults. Keep visual theming separate for now. */
+
+:root {
+  --font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono Nerd Font", "JetBrains Mono", monospace;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-hover: #1f2630;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --purple: #c084fc;
+  --purple-dark: #a855f7;
+  --green: #7ee787;
+  --green-dark: #3fb950;
+  --red: #ff5f57;
+  --yellow: #febc2e;
+  --terminal-green: #28c840;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--purple);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

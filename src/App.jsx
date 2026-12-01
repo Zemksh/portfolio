@@ -1,0 +1,97 @@
+import { useState, useEffect } from "react";
+import './Card.css';
+import './App.css';
+import { Card, Container } from "react-bootstrap";
+import { Navbar, Nav } from "react-bootstrap";
+import meImage from './assets/me.jpeg';
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+
+const App = ()=>{
+  return(
+    <>
+      <div id = "Navbar">
+        <Navbar expand="lg" fixed = "top">
+          <Container fluid>
+            <Navbar.Brand href="#Hero"><b>~/zem/</b></Navbar.Brand>
+            <Navbar.Toggle aria-controls="navbarScroll" />
+          <Navbar.Collapse id="navbarScroll">
+          <Nav
+            className="me-auto my-2 my-lg-0"
+            style={{ maxHeight: '100px' }}
+            navbarScroll
+          ></Nav>
+            <Nav.Link href="#about">about</Nav.Link>
+            <Nav.Link href="#projects">projects</Nav.Link>
+            <Nav.Link href="#experiments">experiments</Nav.Link>
+            </Navbar.Collapse>
+          </Container>
+        </Navbar>
+      </div>
+      <div id = "Hero">
+        <h1><b>Hi! I'm <b id="name">Korou Kshetrimayum</b></b></h1>
+        <p>A computer science student building
+            full-stack products and useful systems.</p>
+        <br></br>
+        <p>Find me on: </p>
+        <br></br>
+        <div className="social-links" aria-label="Social media links">
+          <a href="https://www.github.com/Zemksh"><FaGithub size={27}></FaGithub></a>
+          <a href="https://www.linkedin.com/in/korou-kshetrimayum/"><FaLinkedin size={27}></FaLinkedin></a>
+          <a href="https://www.instagram.com/korou.ksh/"><FaInstagram size={27}></FaInstagram></a>
+        </div>
+      </div>   
+
+      <div id = "about">
+        <h2>/about </h2>
+        <hr></hr>
+        <div className="about-content">
+          <div className="about-copy">
+            <p>I'm a 3rd year student at Manipal Institute of Technology and a co-founding member and backend developer of <b><a href="https://fertig-flax.vercel.app/" id="fertig-tag">Fertig</a></b>.</p>
+            <p>Usually I like to make cool projects when i'm bored. :P</p>
+            <p>Technologies I've been working with recently:</p>
+            <ul>
+              <li>React.js</li>
+              <li>Javascript ES6+</li>
+              <li>Python</li>
+              <li>Node.js</li>
+            </ul>
+            <p>In my free time, I'm reading web novels, hitting the gym or out with my friends.</p>
+          </div>
+          <img src={meImage} id="me-about" alt="Korou Kshetrimayum" />
+        </div>
+      </div> 
+
+      <div id = "projects">
+        <h2>/projects</h2><hr></hr>
+        <br></br>
+        <Card>
+          <Card.Title>Fertig</Card.Title>
+          <Card.Img variant="top" src="src/assets/fertig.png"></Card.Img>
+          <Card.Body>A learning platform for MAHE students</Card.Body>
+          <Card.Link className="github-link" href="https://fertig-flax.vercel.app/" aria-label="Open Fertig project">
+            <FaGithub size={27} />
+          </Card.Link>
+        </Card>
+        <Card>
+          <Card.Title  >LazyNotes</Card.Title>
+          <Card.Img variant = "top" src = "src/assets/lazynotes.png"></Card.Img>
+          <Card.Body>Submission for HacktoberFest '26. Allows student to voice record their lectures and get personalized notes</Card.Body>
+          <Card.Link className="github-link" href="https://github.com/Zemksh/lazynotes" aria-label="Open LazyNotes project on GitHub">
+            <FaGithub size={27} />
+          </Card.Link>
+        </Card>
+      </div>
+
+      <div id = "experiments">
+        <h2>/experiments</h2>
+        <hr></hr>
+        <ul>
+          <li>Rebuilding my portfolio from scratch using react and bootstrap</li>
+          <li>Trying to get a high cf rank in 24 hrs video 👀</li>
+        </ul>
+      </div>
+    </>
+  );
+}
+
+export default App;

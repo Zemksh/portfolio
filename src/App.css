@@ -1,0 +1,263 @@
+/* Page shell */
+
+#root {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+#Navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#Navbar .navbar {
+  /* Bootstrap's fixed-top class otherwise removes the navbar from flow. */
+  position: sticky !important;
+  top: 0;
+  z-index: 10;
+  min-height: 64px;
+  padding: 0.65rem clamp(1.5rem, 8vw, 7rem);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#Navbar .container-fluid {
+  max-width: 1200px;
+  padding: 0;
+}
+
+#Navbar .navbar-brand {
+  margin-right: 2rem;
+  color: var(--green);
+}
+#Hero #name{
+  color: var(--green);
+}
+
+#Navbar .navbar-collapse {
+  align-items: center;
+}
+
+#Navbar .navbar-nav {
+  gap: 0.5rem;
+}
+
+#Navbar .nav-link {
+  padding: 0.5rem 0.75rem;
+  color: var(--text-muted);
+}
+
+#Navbar .nav-link:hover,
+#Navbar .nav-link:focus {
+  color: var(--green);
+}
+
+/* Shared section layout */
+
+#Hero,
+#about,
+#projects,
+#experiments {
+  width: min(100% - 3rem, 1000px);
+  margin-inline: auto;
+  scroll-margin-top: 88px;
+}
+
+#Hero {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(4rem, 9vw, 6rem);
+}
+
+#Hero h1 {
+  max-width: 850px;
+  margin: 0 0 1.25rem;
+  line-height: 1.08;
+}
+
+#Hero p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+#about,
+#projects,
+#experiments {
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+#about h2,
+#projects h2,
+#experiments h2 {
+  margin: 0 0 1.5rem;
+}
+
+#about p {
+  max-width: 700px;
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+#about .about-content .about-copy #fertig-tag{
+  color : var(--purple);
+  font-style: normal;  
+  text-decoration: none;
+}
+#about .about-content .about-copy #fertig-tag:hover{
+  color :  #CBC3E3;
+  font-style: normal;  
+  text-decoration: none;
+}
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3rem);
+}
+
+.about-copy {
+  min-width: 0;
+}
+
+#me-about {
+  width: 100%;
+  aspect-ratio: 0.25 0.25;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* Project card grid */
+
+#projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+#projects h2 {
+  grid-column: 1 / -1;
+}
+
+#projects .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#projects .card-title {
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.25rem;
+}
+
+#projects .card-img-top {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+#projects .card-body {
+  flex: 1;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+#projects .card-link {
+  display: inline-block;
+  margin: 0 1.25rem 1.25rem;
+  color : white;
+  font-style: normal;  
+  text-decoration: none;
+}
+#projects .card-link:hover{
+  color : grey;
+  font-style: normal;  
+  text-decoration: none;
+}
+
+#projects .github-link {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--text-muted);
+}
+
+#projects .github-link:hover,
+#projects .github-link:focus {
+  color: #ffffff;
+}
+
+#projects .github-link svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@media (min-width: 700px) {
+  #projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+#experiments p {
+  max-width: 700px;
+  margin: 0;
+  white-space: pre-line;
+  line-height: 2;
+}
+
+#experiments li {
+  color: var(--text-muted);
+}
+
+@media (max-width: 991.98px) {
+  #Navbar .navbar-nav {
+    padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #Hero,
+  #about,
+  #projects,
+  #experiments {
+    width: min(100% - 2.5rem, 800px);
+  }
+
+  #Hero {
+    padding-block: 4rem;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  #me-about {
+    max-width: 280px;
+  }
+}
