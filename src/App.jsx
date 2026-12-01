@@ -37,9 +37,9 @@ const App = ()=>{
         <p>Find me on: </p>
         <br></br>
         <div className="social-links" aria-label="Social media links">
-          <a href="https://www.github.com/Zemksh"><FaGithub size={27}></FaGithub></a>
-          <a href="https://www.linkedin.com/in/korou-kshetrimayum/"><FaLinkedin size={27}></FaLinkedin></a>
-          <a href="https://www.instagram.com/korou.ksh/"><FaInstagram size={27}></FaInstagram></a>
+          <a href="https://www.github.com/Zemksh" target="_blank" rel="noreferrer"><FaGithub size={27}></FaGithub></a>
+          <a href="https://www.linkedin.com/in/korou-kshetrimayum/" target="_blank" rel="noreferrer"><FaLinkedin size={27}></FaLinkedin></a>
+          <a href="https://www.instagram.com/korou.ksh/" target="_blank" rel="noreferrer"><FaInstagram size={27}></FaInstagram></a>
         </div>
       </div>   
 
@@ -48,7 +48,7 @@ const App = ()=>{
         <hr></hr>
         <div className="about-content">
           <div className="about-copy">
-            <p>I'm a 3rd year student at Manipal Institute of Technology and a co-founding member and backend developer of <b><a href="https://fertig-flax.vercel.app/" id="fertig-tag">Fertig</a></b>.</p>
+            <p>I'm a 3rd year student at Manipal Institute of Technology and a co-founding member and backend developer of <b><a href="https://fertig-flax.vercel.app/" id="fertig-tag" target="_blank" rel="noreferrer">Fertig</a></b>.</p>
             <p>Usually I like to make cool projects when i'm bored. :P</p>
             <p>Technologies I've been working with recently:</p>
             <ul>
@@ -75,7 +75,7 @@ const App = ()=>{
             className="card-image"
           />
           <Card.Body>A learning platform for MAHE students</Card.Body>
-          <Card.Link className="github-link" href="https://fertig-flax.vercel.app/" aria-label="Open Fertig project">
+          <Card.Link className="github-link" href="https://fertig-flax.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Fertig project">
             <FaGithub size={27} />
           </Card.Link>
         </Card>
@@ -88,7 +88,7 @@ const App = ()=>{
             className="card-image"
           />
           <Card.Body>Submission for HacktoberFest '26. Allows student to voice record their lectures and get personalized notes</Card.Body>
-          <Card.Link className="github-link" href="https://github.com/Zemksh/lazynotes" aria-label="Open LazyNotes project on GitHub">
+          <Card.Link className="github-link" href="https://github.com/Zemksh/lazynotes" target="_blank" rel="noreferrer" aria-label="Open LazyNotes project on GitHub">
             <FaGithub size={27} />
           </Card.Link>
         </Card>
