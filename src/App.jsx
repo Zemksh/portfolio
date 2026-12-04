@@ -7,6 +7,24 @@ import meImage from './assets/me.jpeg';
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import lazyNotesCard from "./assets/lazynotes.png";
 import FertigCard from "./assets/fertig.png";
+import { Ascii } from "ascii.rest/react";
+import { bigText } from "ascii.rest/pieces";
+
+// Remove the banner's shared left margin without changing the letter shapes.
+const leftAlignedBigText = {
+  ...bigText,
+  default: (options) => {
+    const frame = bigText.default(options);
+    const lines = frame(0).split('\n');
+    const leftMargin = Math.min(
+      ...lines.filter((line) => line.trim()).map((line) => line.search(/\S/))
+    );
+    return (time, context) => frame(time, context)
+      .split('\n')
+      .map((line) => line.slice(Number.isFinite(leftMargin) ? leftMargin : 0))
+      .join('\n');
+  },
+};
 
 const App = ()=>{
   return(
@@ -30,7 +48,8 @@ const App = ()=>{
         </Navbar>
       </div>
       <div id = "Hero">
-        <h1><b>Hi! I'm <b id="name">Korou Kshetrimayum</b></b></h1>
+        <Ascii piece={leftAlignedBigText} options={{"text":"hey"}} />
+        <h1><b>I'm <b id="name">Korou Kshetrimayum</b></b></h1>
         <p>A computer science student building
             full-stack products and useful systems.</p>
         <br></br>

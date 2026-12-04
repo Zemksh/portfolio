@@ -33,6 +33,8 @@
 }
 #Hero #name{
   color: var(--green);
+  font-family: "Calistoga",serif;
+  font-weight: 400;
 }
 
 #Navbar .navbar-collapse {
@@ -46,6 +48,7 @@
 #Navbar .nav-link {
   padding: 0.5rem 0.75rem;
   color: var(--text-muted);
+  font-family: "Calistoga",serif;
 }
 
 #Navbar .nav-link:hover,
@@ -55,7 +58,6 @@
 
 /* Shared section layout */
 
-#Hero,
 #about,
 #projects,
 #experiments {
@@ -65,11 +67,38 @@
 }
 
 #Hero {
+  width: 100%;
+  scroll-margin-top: 88px;
+  position: relative;
+  isolation: isolate;
   min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(4rem, 9vw, 6rem);
+  padding-inline: max(1.5rem, calc((100% - 1000px) / 2));
+}
+
+#Hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('./assets/ascii-rest-cloud-sea.gif') center / cover no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+#Hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Animated GIFs cannot be paused with CSS. */
+@media (prefers-reduced-motion: reduce) {
+  #Hero::before {
+    background-image: none;
+  }
 }
 
 #Hero h1 {
@@ -113,6 +142,7 @@
 #projects h2,
 #experiments h2 {
   margin: 0 0 1.5rem;
+  font-family: "Calistoga",serif;
 }
 
 #about p {
@@ -159,6 +189,7 @@
 
 #projects h2 {
   grid-column: 1 / -1;
+  font-family: "Calistoga",serif;
 }
 
 #projects .card {
@@ -171,6 +202,7 @@
 #projects .card-title {
   margin: 0;
   padding: 1.25rem 1.25rem 1.25rem;
+  font-family: "Calistoga",serif;
 }
 
 #projects .card-img-top {
@@ -241,7 +273,6 @@
 }
 
 @media (max-width: 575.98px) {
-  #Hero,
   #about,
   #projects,
   #experiments {
@@ -250,6 +281,7 @@
 
   #Hero {
     padding-block: 4rem;
+    padding-inline: 1.25rem;
   }
 
   .about-content {
