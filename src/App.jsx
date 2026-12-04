@@ -63,7 +63,7 @@ const App = ()=>{
       </div>   
 
       <div id = "about">
-        <h2>/about </h2>
+        <h2>About </h2>
         <hr></hr>
         <div className="about-content">
           <div className="about-copy">
@@ -83,8 +83,8 @@ const App = ()=>{
       </div> 
 
       <div id = "projects">
-        <h2>/projects</h2><hr></hr>
-        <br></br>
+        <h2>Projects</h2><hr></hr>
+        <div className="project-grid">
         <Card>
           <Card.Title>Fertig</Card.Title>
           <Card.Img
@@ -111,10 +111,11 @@ const App = ()=>{
             <FaGithub size={27} />
           </Card.Link>
         </Card>
+        </div>
       </div>
 
       <div id = "experiments">
-        <h2>/experiments</h2>
+        <h2>Experiments</h2>
         <hr></hr>
         <ul>
           <li>Rebuilding my portfolio from scratch using react and bootstrap</li>

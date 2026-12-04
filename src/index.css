@@ -24,6 +24,8 @@
 }
 
 html {
+  /* Scale body copy and rem-based headings/navigation together. */
+  font-size: 112.5%;
   scroll-behavior: smooth;
 }
 
