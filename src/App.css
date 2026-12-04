@@ -118,11 +118,12 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
+
 }
 
 .social-links a {
   display: inline-flex;
-  color: var(--text-muted);
+  color: #b8c2cc;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
