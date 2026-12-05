@@ -18,6 +18,7 @@
   z-index: 10;
   min-height: 64px;
   padding: 0.65rem clamp(1.5rem, 8vw, 7rem);
+  padding-left: clamp(1rem, 6vw, 5.5rem);
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -30,6 +31,34 @@
 #Navbar .navbar-brand {
   margin-right: 2rem;
   color: var(--green);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: clamp(0.8rem, 3.5vw, 1.25rem);
+}
+
+#Navbar .terminal-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: currentColor;
+  vertical-align: -0.12em;
+  animation: terminal-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes terminal-cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #Navbar .terminal-cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #Navbar .navbar-brand {
+    margin-right: 0.5rem;
+  }
 }
 #Hero #name{
   color: var(--green);

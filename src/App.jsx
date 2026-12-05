@@ -27,12 +27,58 @@ const leftAlignedBigText = {
 };
 
 const App = ()=>{
+  const [activeSection, setActiveSection] = useState('Hero');
+
+  useEffect(() => {
+    const navbar = document.getElementById('Navbar');
+    // Read the actual navigation targets so paths follow the existing sections.
+    const sections = [...navbar.querySelectorAll('a[href^="#"]')]
+      .map((link) => document.getElementById(link.hash.slice(1)))
+      .filter(Boolean);
+    let pendingFrame = 0;
+
+    const updateSection = () => {
+      pendingFrame = 0;
+      const readingLine = navbar.getBoundingClientRect().bottom + 32;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= readingLine) current = section;
+      }
+      // A short final section may never reach the top of the viewport.
+      const pageHeight = document.documentElement.scrollHeight;
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= pageHeight - 2) {
+        current = sections.at(-1);
+      }
+      if (current) setActiveSection(current.id);
+    };
+    const scheduleUpdate = () => {
+      if (!pendingFrame) pendingFrame = requestAnimationFrame(updateSection);
+    };
+
+    updateSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    const observer = new ResizeObserver(scheduleUpdate);
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      cancelAnimationFrame(pendingFrame);
+      observer.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', scheduleUpdate);
+    };
+  }, []);
+
   return(
     <>
       <div id = "Navbar">
         <Navbar expand="lg" fixed = "top">
           <Container fluid>
-            <Navbar.Brand href="#Hero"><b>~/zem/</b></Navbar.Brand>
+            <Navbar.Brand href="#Hero" aria-label="Back to home">
+              <b>~/zem/{activeSection === 'Hero' ? '' : activeSection}</b>
+              <span className="terminal-cursor" aria-hidden="true" />
+            </Navbar.Brand>
             <Navbar.Toggle aria-controls="navbarScroll" />
           <Navbar.Collapse id="navbarScroll">
           <Nav
